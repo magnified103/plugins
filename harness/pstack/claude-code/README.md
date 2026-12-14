@@ -29,6 +29,16 @@ claude code leaves auto-update off for third-party marketplaces, so pstack stays
 
 claude code prefixes plugin commands and agents, so `/poteto-mode` is `/pstack:poteto-mode`. the [claude code adapter](./docs/harness/claude-code.md) maps every other cursor name. in claude code, `/pstack:setup-pstack` writes your model choices to `~/.claude/rules/pstack-models.md`, and a step that needs a cursor-only feature, such as bugbot or automations, is skipped with a one-line note.
 
+claude code threads in t3 code use the same plugin. the [adapter](./docs/harness/claude-code.md#claude-code-inside-t3-code) checks for t3 orchestration tools and uses them for cross-provider seats, worktree isolation, and background delegation. standalone claude code keeps its native agent mapping.
+
+To try this fork locally in Claude Code, run the following from the fork checkout and invoke `/pstack:poteto-mode`:
+
+```sh
+claude --plugin-dir "$PWD/harness/pstack/claude-code"
+```
+
+For T3 Code, register the fork checkout as a Claude plugin marketplace in the Claude config home used by that provider and install `pstack@cursor-plugins`. The fork shares the upstream marketplace name, so use a separate Claude config home or replace the existing marketplace source before installing. Start a new Claude thread in T3 Code to pick up the plugin.
+
 claude code installs a generated copy of pstack, including this readme and the guide, from [`harness/pstack/`](https://github.com/cursor/plugins/tree/main/harness/pstack) at the repository root. after you change pstack, run `node scripts/generate-pstack-harness-trees.mjs` from the repository root and commit the result. ci fails while the generated copy is out of date.
 
 ## get started

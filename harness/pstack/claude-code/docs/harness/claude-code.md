@@ -2,6 +2,20 @@
 
 pstack skills use Cursor names. In Claude Code, read this file once per session, then map each Cursor name in a skill with the tables below. `<pstack>` means the folder that holds `skills/` and `docs/`. If a Cursor field has no row, drop it and say so. Never pass a field or value the tool schema rejects.
 
+## Claude Code inside T3 Code
+
+Use the session's tools to choose the delegation path. Look for T3 Code's `orchestrator_capabilities` and `delegate_task` (which may have MCP-prefixed names). Discover them through tool search if the session supports it. When either is unavailable, use the standalone Claude Code tables below. A configured provider, environment variable, or installed pstack plugin alone does not establish access to T3 delegation.
+
+When both tools are available, call `orchestrator_capabilities` once before the first T3 delegation in the thread. Use these rules in place of the native subagent mappings below for T3-delegated seats:
+
+- Use native `Agent` for a supported Claude seat on the parent's provider with no additional settings or isolation requirements. Pass `run_in_background: false` when the schema supports it and wait for the result. Native agents can use named wrappers such as `pstack:poteto-agent`.
+- Use `delegate_task` for another provider, an isolated worktree, additional model settings, an explicitly requested T3 child, or background work. Match the actual provider instance and catalog model in `target.providerInstanceId` and `target.model`. Map the role's effort and fast setting to the options that model advertises in `target.options`, such as Codex's `reasoningEffort`. Honor provider-qualified requests and validate options before dispatch. For `auto` or `inherit-parent`, inherit the parent target. If a requested seat is unavailable, report it and follow the playbook's substitution or minimum-seat rule. Never count a substitute from the parent's vendor as a cross-vendor seat.
+- Give each T3 child a self-contained `task` with its role, repository and paths, starting revision or diff, relevant playbook instructions, and expected output. For a named wrapper, include its instructions or ask the child to read the exact installed agent file and pass the absolute path to any skill it must read. T3's `role` field does not load a Claude agent definition. Tell review children to leave files untouched. Use the shared checkout for reviews that require uncommitted changes and pass `isolation: "worktree"` for isolated work. Worktrees start from committed state, so confirm that the requested base includes the inputs the child needs before dispatch. A local T3 worktree does not provide a Cursor cloud machine.
+- Dispatch independent background seats with `mode: "async"` and follow T3's returned continuation. Track the result by task ID, use the completion from T3, and synthesize after the required seats finish. Do not poll a running task, infer completion from a child transcript, or send a new review to an earlier child thread. Start a new task with the previous findings when a playbook needs another round.
+- If a tool is discovered but a call fails, report the failure. Resolve any accepted child through T3 before retrying or substituting, so the same seat does not run twice. Apply the standalone mapping when T3 delegation is unavailable and the playbook permits a native fallback.
+
+Keep using the existing Claude model rule. To configure a T3-only seat, use an exact model ID or `providerInstanceId/model-id` followed by the optional effort, for example `codex/gpt-6.2-astra xhigh`. Resolve it against live capabilities at dispatch. In standalone Claude Code, T3-only entries use the non-Claude fallback in the Models table. Merely loading this adapter never writes the rule.
+
 ## Tools
 
 | Cursor | Claude Code |
