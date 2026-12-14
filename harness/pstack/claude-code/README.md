@@ -29,7 +29,7 @@ claude code leaves auto-update off for third-party marketplaces, so pstack stays
 
 claude code prefixes plugin commands and agents, so `/poteto-mode` is `/pstack:poteto-mode`. the [claude code adapter](./docs/harness/claude-code.md) maps every other cursor name. in claude code, `/pstack:setup-pstack` writes your model choices to `~/.claude/rules/pstack-models.md`, and a step that needs a cursor-only feature, such as bugbot or automations, is skipped with a one-line note.
 
-claude code threads in t3 code use the same plugin. the [adapter](./docs/harness/claude-code.md#claude-code-inside-t3-code) keeps the native agent mapping in both environments. explicitly request a t3 child or cross-provider seat, or configure a provider-qualified model for a role, to use t3 delegation when available.
+claude code threads in t3 code use the same plugin. the [adapter](./docs/harness/claude-code.md#claude-code-inside-t3-code) prefers t3 tools when the session exposes them, while keeping the existing playbooks and model choices. standalone claude code continues to use its native mappings.
 
 To try this fork locally in Claude Code, run the following from the fork checkout and invoke `/pstack:poteto-mode`:
 
