@@ -13,6 +13,8 @@ Apply the native mappings below by default in both environments, including their
 - Dispatch independent background seats with `mode: "async"` and follow T3's returned continuation. Track the result by task ID, use the completion from T3, and synthesize after the required seats finish. Do not poll a running task, infer completion from a child transcript, or send a new review to an earlier child thread. Start a new task with the previous findings when a playbook needs another round.
 - If a tool is discovered but a call fails, report the failure. Resolve any accepted child through T3 before retrying or substituting, so the same seat does not run twice. Apply the standalone mapping when T3 delegation is unavailable and the playbook permits a native fallback.
 
+Treat the live tool schema and capability response as the contract. Use only fields and values that the session advertises, ignore unfamiliar capability metadata, and leave optional fields unset when the playbook does not need them. If an older T3 build cannot express a required model, effort, isolation, or completion behavior, report the missing capability. Use the standalone Claude path only if it satisfies the requested seat or the playbook explicitly allows a substitute. Keep the existing model-rule syntax and native mappings usable without T3; there is no version check or configuration migration.
+
 Keep using the existing Claude model rule. To configure a T3-only seat, use `providerInstanceId/model-id` followed by the optional effort, for example `codex/gpt-6.2-astra xhigh`. Resolve it against live capabilities at dispatch. In standalone Claude Code, T3-only entries use the non-Claude fallback in the Models table. Merely loading this adapter never writes the rule.
 
 ## Tools
